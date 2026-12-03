@@ -1,0 +1,6 @@
+{
+  "name": "moonlit-masquerade",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tools/test-engine.mjs" }
+}

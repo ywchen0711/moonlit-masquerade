@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>月下戲面 Moonlit Masquerade</title>
+<meta name="description" content="月下戲面 Moonlit Masquerade — a poker roguelike deckbuilder with Chinese opera masks. 撲克牌型 × 戲曲面具的八夜挑戰。">
+<meta name="theme-color" content="#10162c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <section id="title" class="screen"></section>
+  <section id="game" class="screen hidden" data-phase="blind">
+    <aside id="side"></aside>
+    <main id="board">
+      <div id="topRow">
+        <div class="slotgroup"><div class="slotlabel" id="masksLabel"></div><div id="masks" class="slots"></div></div>
+        <div class="slotgroup items"><div class="slotlabel" id="itemsLabel"></div><div id="items" class="slots"></div></div>
+      </div>
+      <div id="stage"></div>
+      <div id="handWrap"><div id="hand"></div></div>
+      <div id="actions"></div>
+    </main>
+  </section>
+</div>
+<div id="fx"></div>
+<div id="tip" class="hidden"></div>
+<div id="modal" class="hidden"></div>
+<div id="toast"></div>
+<noscript>This game needs JavaScript. 這個遊戲需要 JavaScript。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
