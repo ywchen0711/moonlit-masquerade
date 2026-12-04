@@ -81,7 +81,8 @@ export function cardSVG(c) {
       <circle cx="50" cy="70" r="25" fill="none" stroke="#d4a12a" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 3"/>
       ${suitShape(c.s, 50, 70, 19)}`;
   } else if (c.r >= 11) {
-    center = faceFigure(c.r, c.s);
+    center = faceFigure(c.r, c.s) + painting(`${rankLabel(c.r)}_${c.s}`, 21, 19, 58, 102, 5)
+      + `<rect x="21" y="19" width="58" height="102" rx="5" fill="none" stroke="${col}" stroke-width="1.4"/>`;
   } else {
     center = PIPS[c.r].map(([x, y]) => suitShape(c.s, x, y, 8.5, y > 72)).join('');
   }
@@ -106,6 +107,7 @@ export function cardBackSVG() {
     <circle cx="50" cy="70" r="20" fill="#f3e3b0"/>
     <circle cx="58" cy="64" r="18" fill="#1b2550"/>
     <circle cx="50" cy="70" r="26" fill="none" stroke="#c9a24b" stroke-width="1.2"/>
+    ${painting('back', 8, 8, 84, 124, 5)}
   </svg>`;
 }
 
@@ -136,7 +138,7 @@ const MOUTH = [
   () => `<path d="M38,75 Q50,86 62,75 Q50,80 38,75Z" fill="#fbf6ea" stroke="#111" stroke-width="1.5"/>`,
 ];
 
-export function maskSVG(id) {
+function maskDrawing(id) {
   const idx = Math.max(0, MASKS.findIndex(m => m.id === id));
   const def = MASKS[idx];
   const [base, acc] = def.colors;
@@ -146,12 +148,25 @@ export function maskSVG(id) {
   const m = MOUTH[(idx * 7 >> 2) % MOUTH.length]();
   const eyes = mir(`<path d="M27,47 C31,42.5 38,42.5 42,47 C38,51.5 31,51.5 27,47Z" fill="#fff" stroke="#111" stroke-width="1.2"/><circle cx="35" cy="47" r="2.8" fill="#111"/>`);
   const cheek = mir(`<path d="M22,58 C26,66 34,66 36,60" stroke="${acc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M50,5 C77,5 91,23 91,47 C91,74 71,95 50,96 C29,95 9,74 9,47 C9,23 23,5 50,5Z" fill="${base}" stroke="#141418" stroke-width="2.5"/>
+  return `<path d="M50,5 C77,5 91,23 91,47 C91,74 71,95 50,96 C29,95 9,74 9,47 C9,23 23,5 50,5Z" fill="${base}" stroke="#141418" stroke-width="2.5"/>
     <path d="M50,8 C70,8 84,20 87,38 C80,22 66,14 50,14 C34,14 20,22 13,38 C16,20 30,8 50,8Z" fill="#fff" opacity=".18"/>
     ${f}${p}${cheek}${b}${eyes}
     <path d="M47,57 C47,63 44,64 45,66 C48,68 52,68 55,66 C56,64 53,63 53,57" stroke="#141418" stroke-width="1.6" fill="none"/>
-    ${m}
+    ${m}`;
+}
+
+// Paintings (img/, painted by tools/art.py) laid over the drawn art; the drawing shows until they load or if one is missing.
+let clipN = 0;
+const painting = (name, x, y, w, h, rx) => {
+  const id = 'pc' + (++clipN);
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"/></clipPath>
+    <image href="img/${name}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
+};
+
+export function maskSVG(id) {
+  return `<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(0 6)">${maskDrawing(id)}</g>
+    ${painting(id, 0, 0, 100, 112, 7)}
   </svg>`;
 }
 
@@ -199,6 +214,8 @@ export function logoSVG() {
     <defs><radialGradient id="${gid}" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff7da"/><stop offset=".7" stop-color="#f0d68a"/><stop offset="1" stop-color="#d7a94a"/></radialGradient></defs>
     <circle cx="100" cy="100" r="92" fill="url(#${gid})"/>
     <circle cx="70" cy="70" r="10" fill="#e2c072" opacity=".5"/><circle cx="140" cy="130" r="14" fill="#e2c072" opacity=".4"/><circle cx="125" cy="55" r="6" fill="#e2c072" opacity=".5"/>
-    <g transform="translate(40 38) scale(1.2)">${maskSVG('cinnabar').replace(/<\/?svg[^>]*>/g, '')}</g>
+    <g transform="translate(40 38) scale(1.2)">${maskDrawing('cinnabar')}</g>
+    ${painting('cinnabar', 14, 14, 172, 172, 86)}
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#e2c072" stroke-width="5"/>
   </svg>`;
 }

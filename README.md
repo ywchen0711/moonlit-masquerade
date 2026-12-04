@@ -3,8 +3,11 @@
 A poker roguelike deckbuilder for the browser, themed around Chinese opera masks and a night market.
 撲克牌型 × 戲曲面具的八夜挑戰：用撲克牌型拿分，收集面具，撐過八個夜晚。
 
-Plain HTML + ES modules + CSS, no build step, no external assets. All card, mask, constellation and
-talisman art is drawn in SVG by code, and every sound is synthesized with Web Audio.
+Plain HTML + ES modules + CSS, no build step. The opera-mask portraits, the J/Q/K figures, the card back and the
+night-market backdrop are paintings in the style of the Qing court opera albums (清宮戲曲人物畫冊), painted locally with
+the open model Animagine XL 4.0 (CreativeML Open RAIL++-M) by `tools/art.py` into `img/`. Pips, constellations and
+talismans are drawn in SVG by code, and the old SVG drawings stay under the paintings as a fallback.
+Every sound is synthesized with Web Audio.
 Bilingual: 繁體中文 / English (follows the browser language; switch on the title screen or with `?lang=zh` / `?lang=en`).
 
 ![screenshot](thumb.jpg)
@@ -41,7 +44,8 @@ The current run and best results are saved in `localStorage`.
 | `js/engine.js` | Run state machine, scoring, shop, save/load (pure JS, also runs in Node) |
 | `js/cards.js` | Card helpers and the poker hand evaluator |
 | `js/data.js` | Hand values, targets, bosses, masks, constellations, talismans |
-| `js/art.js` | SVG art for cards, masks, constellations, talismans and the logo |
+| `js/art.js` | SVG art for cards, masks, constellations, talismans and the logo, with the paintings laid over it |
+| `tools/art.py`, `img/` | paints the opera portraits, court cards, card back and backdrop (local GPU) |
 | `js/audio.js` | Web Audio sound effects |
 | `js/i18n.js` | 繁體中文 / English strings and the tutorial |
 | `js/storage.js` | Guarded `localStorage` helpers |
